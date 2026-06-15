@@ -63,3 +63,54 @@ keenkitten /path/to/tundratoad/data
 ```
 
 See [keenkitten](https://github.com/taylormonacelli/keenkitten) for full usage.
+
+## Automated daily cleanup (launchd)
+
+A launchd agent runs the cleanup automatically at a random time between 8 and 9am.
+
+If the machine is asleep at 8am, launchd fires when it next wakes.
+
+The script then checks whether it is already past 9am.
+
+If so, it skips and notifies via terminal-notifier rather than running late.
+
+On success or failure, terminal-notifier displays a banner notification.
+
+Logs are written to `/tmp/tundratoad.stdout.log` and `/tmp/tundratoad.stderr.log`.
+
+### Install
+
+```sh
+just install-plist
+```
+
+This symlinks the plist into `~/Library/LaunchAgents/` and loads it.
+
+### Check status
+
+```sh
+just plist-status
+```
+
+Or inspect the last exit code directly:
+
+```sh
+launchctl list com.taylormonacelli.tundratoad
+```
+
+The `LastExitStatus` field is `0` on success and non-zero on failure.
+
+View recent output:
+
+```sh
+cat /tmp/tundratoad.stdout.log
+cat /tmp/tundratoad.stderr.log
+```
+
+### Uninstall
+
+```sh
+just uninstall-plist
+```
+
+This unloads the agent and removes the symlink from `~/Library/LaunchAgents/`.
