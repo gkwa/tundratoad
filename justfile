@@ -23,3 +23,9 @@ uninstall-plist:
 
 plist-status:
     launchctl list | grep tundratoad || echo "not loaded"
+
+install-rsync:
+    cp $(brew --prefix rsync)/bin/rsync /usr/local/bin/tundratoad-rsync
+    @echo "If FDA was previously granted, it still applies — the path did not change."
+    @echo "If this is a first install, grant FDA to /usr/local/bin/tundratoad-rsync in:"
+    @echo "  System Preferences → Privacy & Security → Full Disk Access"
