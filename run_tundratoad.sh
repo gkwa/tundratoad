@@ -4,7 +4,7 @@ set -euo pipefail
 
 NOTIFIER=/usr/local/bin/terminal-notifier
 UV=/Users/mtm/.local/bin/uv
-RSYNC=/usr/local/Cellar/rsync/3.4.4/bin/rsync
+RSYNC=/usr/local/bin/rsync
 VAULT="/Users/mtm/Documents/Obsidian Vault"
 REPO=/Users/mtm/pdev/taylormonacelli/tundratoad
 DATA="$REPO/data"
