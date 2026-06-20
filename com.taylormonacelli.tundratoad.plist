@@ -6,7 +6,10 @@
     <string>com.taylormonacelli.tundratoad</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/mtm/pdev/taylormonacelli/tundratoad/run_tundratoad.sh</string>
+        <string>/usr/bin/open</string>
+        <string>-n</string>
+        <string>-a</string>
+        <string>/Users/mtm/Applications/TundraToad.app</string>
     </array>
     <key>StartCalendarInterval</key>
     <dict>
