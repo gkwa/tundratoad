@@ -76,6 +76,20 @@ If so, it skips and notifies via terminal-notifier rather than running late.
 
 On success or failure, terminal-notifier displays a banner notification.
 
+### Run on demand
+
+Pass `--force` (or `--now`) to bypass the 8-9am window check and the random delay:
+
+```sh
+just run
+```
+
+Or invoke the script directly:
+
+```sh
+./run_tundratoad.sh --force
+```
+
 Logs are written to `/tmp/tundratoad.stdout.log` and `/tmp/tundratoad.stderr.log`.
 
 ### Install

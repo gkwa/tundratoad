@@ -11,6 +11,9 @@ install: build
     mkdir -p "/Users/mtm/Documents/Obsidian Vault/.obsidian/plugins/tundratoad"
     cp main.js manifest.json "/Users/mtm/Documents/Obsidian Vault/.obsidian/plugins/tundratoad/"
 
+run:
+    /Users/mtm/pdev/taylormonacelli/tundratoad/run_tundratoad.sh --force
+
 install-plist:
     chmod +x /Users/mtm/pdev/taylormonacelli/tundratoad/run_tundratoad.sh
     ln -sf /Users/mtm/pdev/taylormonacelli/tundratoad/com.taylormonacelli.tundratoad.plist \
