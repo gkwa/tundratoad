@@ -44,7 +44,7 @@ fi
 # rsync has Full Disk Access via its own TCC grant, so it can read the vault
 # even when spawned by a launchd agent (unlike Python, which cannot inherit FDA)
 "$RSYNC" \
-    --no-recursive \
+    --dirs \
     --remove-source-files \
     --include="tundratoad-*.json" \
     --exclude="*" \
