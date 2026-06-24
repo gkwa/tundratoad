@@ -51,7 +51,7 @@ fi
     "$VAULT/" \
     "$DATA/"
 
-"$UV" run "$REPO/move_logs.py" "$DATA"
+"$UV" run "$REPO/count_logs.py" "$DATA"
 
 "$UV" run --project "$KEENKITTEN" keenkitten --count "$DATA" | sort -n
 

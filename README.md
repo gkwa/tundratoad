@@ -42,18 +42,12 @@ Enable the plugin under Settings → Community plugins → Tundra Toad.
 
 Over time the event logs accumulate in the vault root and inflate the file count seen by SyncThing, which causes Obsidian to crash on mobile.
 
-Run `move_logs.py` periodically to relocate accumulated logs to `data/`:
+The actual relocation is done by the `rsync --remove-source-files` step in `run_tundratoad.sh`, which moves the top-level `tundratoad-*.json` files out of the vault and into `data/`.
+
+`count_logs.py` reports how many logs now live in the destination:
 
 ```sh
-uv run move_logs.py data
-```
-
-The script moves files, never deletes them.
-
-Pass `--dry-run` to preview without moving:
-
-```sh
-uv run move_logs.py data --dry-run
+uv run count_logs.py data
 ```
 
 Query the relocated logs with keenkitten to rank notes by access frequency:
