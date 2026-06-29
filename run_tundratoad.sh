@@ -27,18 +27,7 @@ case "${1:-}" in
 esac
 
 if [ "$force" = false ]; then
-    # Skip if the machine was asleep through the 8-9am window
-    current_minutes=$(( 10#$(date +%H) * 60 + 10#$(date +%M) ))
-    window_end=$(( 9 * 60 ))
-
-    if [ "$current_minutes" -ge "$window_end" ]; then
-        "$NOTIFIER" -title "tundratoad" -message "Skipped: machine was asleep during 8-9am window"
-        exit 0
-    fi
-
-    # Random delay spread across the remaining window
-    remaining=$(( (window_end - current_minutes) * 60 ))
-    sleep $(( RANDOM % remaining ))
+    sleep $(( RANDOM % 300 ))
 fi
 
 # rsync has Full Disk Access via its own TCC grant, so it can read the vault
