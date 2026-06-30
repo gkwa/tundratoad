@@ -6,10 +6,13 @@
     <string>com.taylormonacelli.tundratoad</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/usr/bin/open</string>
-        <string>-n</string>
-        <string>-a</string>
-        <string>/Users/mtm/Applications/TundraToad.app</string>
+        <string>/usr/local/bin/tundratoad-rsync</string>
+        <string>--dirs</string>
+        <string>--remove-source-files</string>
+        <string>--include=tundratoad-*.json</string>
+        <string>--exclude=*</string>
+        <string>/Users/mtm/Documents/Obsidian Vault/</string>
+        <string>/Users/mtm/pdev/taylormonacelli/tundratoad/data/</string>
     </array>
     <key>StartCalendarInterval</key>
     <dict>
