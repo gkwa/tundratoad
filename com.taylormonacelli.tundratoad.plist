@@ -26,6 +26,6 @@
     <key>StandardErrorPath</key>
     <string>/tmp/tundratoad.stderr.log</string>
     <key>RunAtLoad</key>
-    <false/>
+    <true/>
 </dict>
 </plist>
