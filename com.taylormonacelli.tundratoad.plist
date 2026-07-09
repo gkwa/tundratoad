@@ -22,9 +22,9 @@
         <integer>0</integer>
     </dict>
     <key>StandardOutPath</key>
-    <string>/tmp/tundratoad.stdout.log</string>
+    <string>/Users/mtm/Library/Logs/tundratoad.stdout.log</string>
     <key>StandardErrorPath</key>
-    <string>/tmp/tundratoad.stderr.log</string>
+    <string>/Users/mtm/Library/Logs/tundratoad.stderr.log</string>
     <key>RunAtLoad</key>
     <true/>
 </dict>

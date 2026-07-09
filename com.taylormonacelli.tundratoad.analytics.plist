@@ -13,9 +13,9 @@
         <string>/Users/mtm/pdev/taylormonacelli/tundratoad/data</string>
     </array>
     <key>StandardOutPath</key>
-    <string>/tmp/tundratoad-analytics.stdout.log</string>
+    <string>/Users/mtm/Library/Logs/tundratoad-analytics.stdout.log</string>
     <key>StandardErrorPath</key>
-    <string>/tmp/tundratoad-analytics.stderr.log</string>
+    <string>/Users/mtm/Library/Logs/tundratoad-analytics.stderr.log</string>
     <key>RunAtLoad</key>
     <false/>
 </dict>

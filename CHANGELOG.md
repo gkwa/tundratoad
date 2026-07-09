@@ -12,6 +12,8 @@
   `tundratoad-rsync` directly (no bash wrapper) so TCC checks the binary's own
   FDA grant; `com.taylormonacelli.tundratoad.analytics` runs count_logs /
   keenkitten / notify via WatchPaths on the data directory
+- Redirect launchd stdout/stderr from `/tmp` to `~/Library/Logs/` so logs
+  survive reboots; add `newsyslog` config to rotate and compress them
 
 ### Added
 
@@ -19,6 +21,10 @@
   use by the analytics launchd job
 - `com.taylormonacelli.tundratoad.analytics.plist` — WatchPaths-triggered job
   for the analytics step
+- `RunAtLoad true` on `com.taylormonacelli.tundratoad` so the rsync job fires
+  at login, catching up any run missed while the machine was off or sleeping
+- `com.taylormonacelli.tundratoad.newsyslog.conf` — rotates and compresses
+  all four log files daily, keeping 5 generations
 
 ## Previous
 
