@@ -4,6 +4,14 @@
 
 ### Fixed
 
+- Daily launchd runs silently broken since Jul 14 2026: newsyslog rotation
+  recreated the four log files owned by `root:admin` (the conf had no
+  owner:group field), so launchd could not open StandardOutPath/StandardErrorPath
+  and posix_spawn failed with `Permission denied` (exit 78 `EX_CONFIG`) before
+  the job ever started; add `mtm:staff` owner:group to the newsyslog conf so
+  rotated logs stay writable by the user agent. Remember to re-copy the conf to
+  `/etc/newsyslog.d/com.taylormonacelli.tundratoad.conf` — it is a root-owned
+  copy, not a symlink
 - launchd vault access broken by macOS TCC responsible-process tracking
 
 ### Changed
