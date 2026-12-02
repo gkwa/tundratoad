@@ -55,6 +55,8 @@ function deviceInfo(): DeviceInfo {
 		platform: p.isDesktop ? 'desktop' : 'mobile',
 		formFactor: p.isPhone ? 'phone' : p.isTablet ? 'tablet' : 'desktop',
 		os,
+		// Recorded verbatim as event data; the os field above uses Platform.
+		// eslint-disable-next-line obsidianmd/platform
 		userAgent: navigator.userAgent,
 	};
 }
