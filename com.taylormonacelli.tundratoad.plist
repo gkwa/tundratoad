@@ -12,6 +12,7 @@
         <string>--include=tundratoad-*.json</string>
         <string>--exclude=*</string>
         <string>/Users/mtm/Documents/Obsidian Vault/</string>
+        <string>/Users/mtm/Documents/Obsidian Vault/.tundratoad/</string>
         <string>/Users/mtm/pdev/taylormonacelli/tundratoad/data/</string>
     </array>
     <key>StartCalendarInterval</key>

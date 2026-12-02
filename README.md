@@ -1,12 +1,14 @@
 # tundratoad
 
-Obsidian plugin that logs file-open events to the vault root as JSON files.
+Obsidian plugin that logs file-open events as JSON files in the vault's `.tundratoad/` folder.
 
 Each time a file is opened in Obsidian, one JSON file is written:
 
 ```
-tundratoad-<uuidv7>.json
+.tundratoad/tundratoad-<uuidv7>.json
 ```
+
+Obsidian does not index dot-folders, so the records stay out of the recent-files list the quick switcher shows.
 
 The UUID v7 prefix encodes the creation timestamp, so files sort lexicographically in event order.
 
@@ -40,9 +42,9 @@ Enable the plugin under Settings → Community plugins → Tundra Toad.
 
 ## Vault cleanup workflow
 
-Over time the event logs accumulate in the vault root and inflate the file count seen by SyncThing, which causes Obsidian to crash on mobile.
+Over time the event logs accumulate in `.tundratoad/` and inflate the file count seen by SyncThing, which causes Obsidian to crash on mobile.
 
-The actual relocation is done by the `rsync --remove-source-files` step in `run_tundratoad.sh`, which moves the top-level `tundratoad-*.json` files out of the vault and into `data/`.
+The actual relocation is done by the `rsync --remove-source-files` step in `run_tundratoad.sh`, which moves the `tundratoad-*.json` files out of `.tundratoad/`, plus any an older plugin build left in the vault root, and into `data/`.
 
 `count_logs.py` reports how many logs now live in the destination:
 

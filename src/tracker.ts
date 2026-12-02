@@ -74,6 +74,25 @@ export function record(app: obsidian.App, file: obsidian.TFile, eventType: Event
 		event.fromPath = oldPath;
 		event.toPath = file.path;
 	}
-	const filename = `tundratoad-${uuidv7()}.json`;
-	app.vault.adapter.write(filename, JSON.stringify(event, null, 2) + '\n').catch(console.error);
+	const filename = `${EVENT_DIR}/tundratoad-${uuidv7()}.json`;
+	const body = JSON.stringify(event, null, 2) + '\n';
+	ensureEventDir(app)
+		.then(() => app.vault.adapter.write(filename, body))
+		.catch(console.error);
+}
+
+// A dot-folder keeps the records out of Obsidian's index, so they never
+// crowd real notes out of the recent-files list the quick switcher shows.
+const EVENT_DIR = '.tundratoad';
+
+let eventDirReady: Promise<void> | null = null;
+
+function ensureEventDir(app: obsidian.App): Promise<void> {
+	if (eventDirReady !== null) return eventDirReady;
+	eventDirReady = (async () => {
+		if (await app.vault.adapter.exists(EVENT_DIR)) return;
+		await app.vault.adapter.mkdir(EVENT_DIR);
+	})();
+	eventDirReady.catch(() => { eventDirReady = null; });
+	return eventDirReady;
 }

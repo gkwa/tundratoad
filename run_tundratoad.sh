@@ -38,6 +38,7 @@ fi
     --include="tundratoad-*.json" \
     --exclude="*" \
     "$VAULT/" \
+    "$VAULT/.tundratoad/" \
     "$DATA/"
 
 "$UV" run "$REPO/count_logs.py" "$DATA"
